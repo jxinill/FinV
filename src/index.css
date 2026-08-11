@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 12 25 31;
+    --surface: 22 38 43;
+    --ink: 232 234 232;
+    --ink-muted: 138 160 160;
+    --line: 36 57 61;
+    --bear: 196 112 122;
+    --bull: 127 174 148;
+    --neutral: 211 173 107;
+  }
+
+  .light {
+    --bg: 246 241 234;
+    --surface: 255 255 255;
+    --ink: 31 42 46;
+    --ink-muted: 107 117 115;
+    --line: 228 221 209;
+    --bear: 180 87 79;
+    --bull: 79 122 94;
+    --neutral: 185 138 62;
+  }
+
+  html {
+    background: rgb(var(--bg));
+    color: rgb(var(--ink));
+    font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+}
+
+@layer components {
+  .surface {
+    background: rgb(var(--surface));
+    border: 1px solid rgb(var(--line));
+  }
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid rgb(var(--neutral));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth theme transition */
+.theme-transition,
+.theme-transition * {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Hamburger menu dropdown animation */
+@keyframes menuFadeScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+.menu-panel {
+  animation: menuFadeScale 0.16s ease-out;
+  transform-origin: top right;
+}
+
+/* Chevron rotation for expandable menu rows */
+.chevron {
+  transition: transform 0.2s ease;
+}
+.chevron-open {
+  transform: rotate(90deg);
+}
+
+/* Entrance screen animations */
+@keyframes finverse-ring-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes finverse-bull-pulse {
+  0%, 100% { transform: translateX(-30%) scale(1); opacity: 0.55; }
+  50% { transform: translateX(-22%) scale(1.05); opacity: 0.7; }
+}
+
+@keyframes finverse-bear-pulse {
+  0%, 100% { transform: translateX(30%) scaleX(-1) scale(1); opacity: 0.55; }
+  50% { transform: translateX(22%) scaleX(-1) scale(1.05); opacity: 0.7; }
+}
+
+/* Watermark breathing — gentler, no translate */
+@keyframes finverse-bull-breathe {
+  0%, 100% { opacity: 0.05; transform: scale(1); }
+  50% { opacity: 0.09; transform: scale(1.03); }
+}
+
+@keyframes finverse-bear-breathe {
+  0%, 100% { opacity: 0.05; transform: scale(1); }
+  50% { opacity: 0.09; transform: scale(1.03); }
+}
+
+@keyframes finverse-text-fade {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes finverse-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5%, 3%); }
+  50% { transform: translate(3%, -5%); }
+  75% { transform: translate(-3%, -3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--bg));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 5px;
+}
